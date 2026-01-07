@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useMemo } from 'react';
-import { useForm, Controller } from 'react-hook-form';
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import Image from 'next/image';
@@ -10,10 +10,9 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
-import { Card, CardContent } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import type { Location, IssueCategory } from '@/lib/types';
-import { MapPin, Image as ImageIcon, Loader2, Construction, Trash2, Droplets } from 'lucide-react';
+import { MapPin, Loader2, Construction, Trash2, Droplets } from 'lucide-react';
 
 const formSchema = z.object({
   category: z.enum(['pothole', 'garbage', 'water_leak'], {
@@ -140,7 +139,7 @@ export function ReportForm({ onSubmit, isLoading }: ReportFormProps) {
           <FormField
             control={form.control}
             name="photo"
-            render={({ field: { onChange, ...rest } }) => (
+            render={({ field: { onChange, value, ...rest } }) => (
               <FormItem>
                 <FormLabel>Photo (Optional)</FormLabel>
                 <FormControl>
